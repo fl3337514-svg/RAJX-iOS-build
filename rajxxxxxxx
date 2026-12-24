@@ -1,0 +1,84 @@
+import SwiftUI
+
+@main
+struct TelegramRedirectApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+
+struct ContentView: View {
+    @Environment(\.openURL) private var openURL
+    @State private var dismissed = false
+
+    private let telegramURL = URL(string: "https://t.me/+OHRi7I6mae1hYzU1")!
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(spacing: 24) {
+                Spacer()
+
+                // Logo image — add your uploaded PNG to Assets.xcassets as "Logo"
+                Image("Logo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 220, height: 220)
+                    .clipShape(Circle())
+                    .overlay(
+                        Circle().stroke(Color.red, lineWidth: 3)
+                    )
+                    .shadow(color: .red.opacity(0.6), radius: 20)
+
+                Text("RAJXPRO")
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(color: .red, radius: 6)
+
+                Spacer()
+
+                if dismissed {
+                    Text("ठीक है, कोई बात नहीं 👍")
+                        .foregroundColor(.white)
+                        .font(.headline)
+                        .padding(.bottom, 40)
+                } else {
+                    Text("क्या आप हमारे Telegram चैनल से जुड़ना चाहेंगे?")
+                        .foregroundColor(.white.opacity(0.85))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 30)
+
+                    VStack(spacing: 14) {
+                        Button(action: { openURL(telegramURL) }) {
+                            Text("Join Telegram")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.red)
+                                .cornerRadius(14)
+                        }
+
+                        Button(action: { dismissed = true }) {
+                            Text("No Thanks")
+                                .font(.headline)
+                                .foregroundColor(.red)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.clear)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .stroke(Color.red, lineWidth: 1.5)
+                                )
+                        }
+                    }
+                    .padding(.horizontal, 30)
+                    .padding(.bottom, 50)
+                }
+            }
+        }
+    }
+}
